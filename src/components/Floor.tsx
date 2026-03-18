@@ -39,7 +39,7 @@ export function Floor({ agent, isActive, isTop, onClick }: FloorProps) {
     <div
       onClick={onClick}
       className={`
-        ${agent.floorWidth} mx-auto h-[82px] cursor-pointer select-none
+        w-full h-[82px] cursor-pointer select-none
         flex overflow-hidden border-b border-stone-200
         transition-colors duration-200
         ${isTop ? 'rounded-t-sm' : ''}

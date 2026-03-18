@@ -7,17 +7,26 @@ const client = new Anthropic({
 
 const MODEL = 'claude-sonnet-4-6'
 
+let _abortController: AbortController | null = null
+
+export function setAbortController(controller: AbortController | null) {
+  _abortController = controller
+}
+
 export async function callClaude(
   systemPrompt: string,
   userMessage: string,
   maxTokens = 1000,
 ): Promise<string> {
-  const response = await client.messages.create({
-    model: MODEL,
-    max_tokens: maxTokens,
-    system: systemPrompt,
-    messages: [{ role: 'user', content: userMessage }],
-  })
+  const response = await client.messages.create(
+    {
+      model: MODEL,
+      max_tokens: maxTokens,
+      system: systemPrompt,
+      messages: [{ role: 'user', content: userMessage }],
+    },
+    { signal: _abortController?.signal },
+  )
 
   for (const block of response.content) {
     if (block.type === 'text') return block.text

@@ -178,15 +178,18 @@ export function Building() {
     setSelectedId((prev) => (prev === id ? null : id))
   }
 
+  // Grass height = h-7 (28px) + h-5 (20px) = 48px = pb-12
+  const GRASS_H = 'pb-12'
+
   return (
-    <div className="min-h-[calc(100vh-56px)] w-full bg-gradient-to-b from-sky-400 via-sky-200 to-sky-50 relative overflow-hidden flex flex-col">
+    <div className="h-[calc(100vh-56px)] w-full bg-gradient-to-b from-sky-400 via-sky-200 to-sky-50 relative overflow-hidden flex flex-col">
       {/* Clouds */}
       <Cloud className="top-6 left-[12%]" />
       <Cloud className="top-14 right-[18%] scale-75 opacity-80" />
       <Cloud className="top-4 left-[45%] scale-50 opacity-60" />
 
-      {/* Scene — pinned to bottom */}
-      <div className="flex-1 flex items-end justify-center gap-10 relative z-10">
+      {/* Scene — building + panel sit above the grass */}
+      <div className={`flex-1 flex items-end justify-center gap-10 relative z-10 ${GRASS_H}`}>
 
         {/* ── Building column ── */}
         <div className="flex flex-col items-center">
@@ -209,7 +212,7 @@ export function Building() {
 
           {/* Floors — top (PH) to bottom (G) */}
           <div
-            className="flex flex-col"
+            className="flex flex-col bg-stone-300 w-[400px]"
             style={{ boxShadow: '0 25px 60px -10px rgba(0,0,0,0.35), 0 10px 20px -5px rgba(0,0,0,0.15)' }}
           >
             {[...AGENTS].reverse().map((agent) => (
@@ -226,62 +229,11 @@ export function Building() {
 
           {/* Podium / base ledge */}
           <div className="w-[430px] h-5 bg-stone-400 shadow-md" />
-
-          {/* Entrance: pillars + door */}
-          <div className="w-[430px] flex items-end">
-            {/* Left ledge */}
-            <div className="flex-1 h-3 bg-stone-300" />
-            {/* Entrance structure */}
-            <div className="flex items-end gap-1.5">
-              <div className="w-4 h-14 bg-stone-500 rounded-t-sm" />
-              <div className="flex flex-col items-center">
-                <div className="w-16 h-14 bg-stone-800 rounded-t-sm flex items-center justify-center pt-2">
-                  <div className="w-7 h-11 border-2 border-stone-600 rounded-t-sm bg-stone-700 flex items-end justify-center pb-1">
-                    <div className="w-1.5 h-1.5 rounded-full bg-stone-400" />
-                  </div>
-                </div>
-              </div>
-              <div className="w-4 h-14 bg-stone-500 rounded-t-sm" />
-            </div>
-            {/* Right ledge */}
-            <div className="flex-1 h-3 bg-stone-300" />
-          </div>
-
-          {/* ── Ground landscape ── */}
-          <div className="w-[700px]">
-            {/* Tree row — items aligned to grass bottom */}
-            <div className="flex items-end px-6 gap-2">
-              {/* Left grove */}
-              <div className="flex items-end gap-2 flex-1">
-                <TreeLarge />
-                <TreeMedium />
-                <Bush />
-                <TreeSmall />
-              </div>
-
-              {/* Centre path */}
-              <div className="w-20 shrink-0 flex flex-col items-center">
-                <div className="w-14 h-5 bg-stone-300 border-x-2 border-stone-400" />
-              </div>
-
-              {/* Right grove */}
-              <div className="flex items-end gap-2 flex-1 justify-end">
-                <TreeSmall />
-                <Bush />
-                <TreeMedium />
-                <TreeLarge />
-              </div>
-            </div>
-
-            {/* Grass strips */}
-            <div className="h-7 bg-emerald-500" />
-            <div className="h-5 bg-emerald-700" />
-          </div>
         </div>
 
         {/* ── Agent detail panel ── */}
         <div
-          className={`self-center mb-28 transition-all duration-300 ease-in-out overflow-hidden ${
+          className={`self-center transition-all duration-300 ease-in-out overflow-hidden ${
             selectedAgent ? 'w-80 opacity-100' : 'w-0 opacity-0'
           }`}
         >
@@ -289,6 +241,32 @@ export function Building() {
             <AgentPanel agent={selectedAgent} onClose={() => setSelectedId(null)} />
           )}
         </div>
+      </div>
+
+      {/* ── Full-width grass island ── */}
+      <div className="absolute bottom-0 left-0 right-0 z-20 pointer-events-none">
+        {/* Trees growing up from grass */}
+        <div className="relative w-full h-0">
+          {/* Left grove */}
+          <div className="absolute bottom-0 left-[5%] flex items-end gap-3">
+            <TreeLarge />
+            <TreeMedium />
+            <Bush />
+            <TreeSmall />
+            <Bush />
+          </div>
+          {/* Right grove */}
+          <div className="absolute bottom-0 right-[5%] flex items-end gap-3">
+            <Bush />
+            <TreeSmall />
+            <Bush />
+            <TreeMedium />
+            <TreeLarge />
+          </div>
+        </div>
+        {/* Grass strips */}
+        <div className="h-7 bg-emerald-500 w-full" />
+        <div className="h-5 bg-emerald-700 w-full" />
       </div>
     </div>
   )
